@@ -295,8 +295,8 @@ function logoutPortal(){try{localStorage.removeItem("syncPortalAccount")}catch(e
 </style>
 <script>
 (() => {
-  const swap = (value) => value.replace(/\bschools\b/gi, (word) => word === word.toUpperCase() ? 'CLIENTS' : word[0] === word[0].toUpperCase() ? 'Clients' : 'clients').replace(/\bschool\b/gi, (word) => word === word.toUpperCase() ? 'CLIENT' : word[0] === word[0].toUpperCase() ? 'Client' : 'client');
-  const updateText = (node) => { if (node.nodeType === Node.TEXT_NODE && node.nodeValue && /\bschools?\b/i.test(node.nodeValue)) node.nodeValue = swap(node.nodeValue); };
+  const swap = (value) => value.replace(/Available clients \(schools\)/gi, 'Available clients').replace(/\bschools?\b(?!@)/gi, (word) => word === word.toUpperCase() ? (word.length > 1 ? 'CLIENTS' : 'CLIENT') : word[0] === word[0].toUpperCase() ? (word.toLowerCase() === 'schools' ? 'Clients' : 'Client') : (word.toLowerCase() === 'schools' ? 'clients' : 'client'));
+  const updateText = (node) => { if (node.nodeType !== Node.TEXT_NODE || !node.nodeValue || !/\bschools?\b/i.test(node.nodeValue)) return; const parent = node.parentElement; if (parent?.closest('#schoolTable,#view-schools table,.session-meta,.session-title,#schoolDashboardSessions,#adminAttendanceMissesList,a[href*="google.com/maps"]')) return; node.nodeValue = swap(node.nodeValue); };
   function translate(root) {
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     while (walker.nextNode()) updateText(walker.currentNode);
