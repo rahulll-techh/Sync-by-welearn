@@ -290,4 +290,20 @@ function logoutPortal(){try{localStorage.removeItem("syncPortalAccount")}catch(e
   };
   window.addEventListener('storage', (event) => { if (event.key === grievanceKey) renderAdminGrievances(); });
 })();
+</script><style>
+#view-admin-grievance .page-head p,#portalApp.admin-mode #view-overview .page-head>.btn,#portalApp.admin-mode #view-overview .stats>.stat:nth-child(2),#portalApp.admin-mode #view-overview .stats>.stat:nth-child(5),#portalApp.admin-mode #view-overview .stats>.stat:nth-child(7),#portalApp.admin-mode #view-overview .stats>.stat:nth-child(8),#view-schools .page-head .eyebrow,#view-schools .page-head p,#view-trainers .page-head .eyebrow,#view-trainers .page-head p{display:none!important}
+</style>
+<script>
+(() => {
+  const swap = (value) => value.replace(/\bschools\b/gi, (word) => word === word.toUpperCase() ? 'CLIENTS' : word[0] === word[0].toUpperCase() ? 'Clients' : 'clients').replace(/\bschool\b/gi, (word) => word === word.toUpperCase() ? 'CLIENT' : word[0] === word[0].toUpperCase() ? 'Client' : 'client');
+  const updateText = (node) => { if (node.nodeType === Node.TEXT_NODE && node.nodeValue && /\bschools?\b/i.test(node.nodeValue)) node.nodeValue = swap(node.nodeValue); };
+  function translate(root) {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) updateText(walker.currentNode);
+    if (root.nodeType === Node.ELEMENT_NODE) for (const attr of ['aria-label', 'title', 'placeholder']) { const value = root.getAttribute(attr); if (value && /\bschools?\b/i.test(value)) root.setAttribute(attr, swap(value)); }
+    if (root.querySelectorAll) root.querySelectorAll('[aria-label],[title],[placeholder]').forEach((element) => { for (const attr of ['aria-label', 'title', 'placeholder']) { const value = element.getAttribute(attr); if (value && /\bschools?\b/i.test(value)) element.setAttribute(attr, swap(value)); } });
+  }
+  translate(document.body);
+  new MutationObserver((records) => records.forEach((record) => { if (record.type === 'characterData') updateText(record.target); else record.addedNodes.forEach((node) => { if (node.nodeType === Node.TEXT_NODE) updateText(node); else if (node.nodeType === Node.ELEMENT_NODE) translate(node); }); })).observe(document.body, {subtree:true, childList:true, characterData:true});
+})();
 </script></body></html>
