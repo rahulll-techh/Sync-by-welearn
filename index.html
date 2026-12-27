@@ -262,8 +262,8 @@ function logoutPortal(){try{localStorage.removeItem("syncPortalAccount")}catch(e
     event.preventDefault();
     const app = document.getElementById('portalApp');
     const submitterType = app.classList.contains('trainer-mode') ? 'Trainer' : 'School';
-    const crumb = document.querySelector('.crumb')?.textContent || '';
-    const submitterName = crumb.replace(/^Welcome,\s*/i, '').trim() || (submitterType === 'Trainer' ? 'Trainer' : 'School');
+    const account = localStorage.getItem('syncPortalAccount') || '';
+    const submitterName = account || (submitterType === 'Trainer' ? 'Trainer account' : 'School account');
     const entry = {
       id: 'grievance-' + Date.now().toString(36),
       submitterName,
